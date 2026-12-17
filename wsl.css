@@ -1,0 +1,383 @@
+/* Warehouse Stationery (Blue agent) test page. Branding sampled from the WSL website:
+   header #4EABE9, chat/button blue #479EE3, banner #1D4236, light grey #F7F7F7. */
+:root {
+    --ws-header: #4EABE9;
+    --ws-blue: #479EE3;
+    --ws-green: #1D4236;
+    --ws-grey: #F7F7F7;
+    --ws-text: #333;
+    --ws-muted: #6B6B6B;
+}
+* { box-sizing: border-box; }
+body.wsl-page {
+    margin: 0;
+    font-family: "Nunito Sans", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ws-text);
+    background: #fff;
+}
+.ws-wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.ws-header { background: var(--ws-header); color: #fff; }
+.ws-header .ws-wrap { display: flex; align-items: center; gap: 28px; height: 88px; }
+.ws-logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; flex: none; }
+.ws-logo-mark { width: 62px; height: 62px; border-radius: 50%; background: #fff; position: relative; flex: none; }
+.ws-logo-mark b { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font: 800 italic 27px/1 "Nunito", Arial, sans-serif; color: var(--ws-blue); letter-spacing: -1px; }
+.ws-logo-mark i { position: absolute; bottom: 12px; width: 4px; height: 4px; border-radius: 50%; }
+.ws-logo-mark i:nth-of-type(1) { left: 18px; background: #333; }
+.ws-logo-mark i:nth-of-type(2) { left: 25px; background: #333; }
+.ws-logo-mark i:nth-of-type(3) { left: 32px; background: #E6322B; }
+.ws-logo-mark i:nth-of-type(4) { left: 39px; background: #F5A623; }
+.ws-logo-word { font: 300 24px/0.95 "Nunito", Arial, sans-serif; letter-spacing: .2px; }
+.ws-nav { display: flex; align-items: center; gap: 28px; flex: none; font-weight: 700; font-size: 18px; }
+.ws-nav a { color: #fff; text-decoration: none; }
+.ws-nav a.deals { font-weight: 400; }
+.ws-search { flex: 1; min-width: 160px; max-width: 560px; height: 46px; background: #fff; border-radius: 999px; display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #8a8a8a; font-size: 17px; }
+.ws-icons { display: flex; align-items: center; gap: 26px; margin-left: auto; flex: none; }
+.ws-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; text-decoration: none; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; position: relative; }
+.ws-icon svg { width: 26px; height: 26px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ws-icon .badge { position: absolute; top: -6px; right: -4px; background: #E5197B; color: #fff; font-size: 10px; letter-spacing: 0; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; }
+
+/* Bars under the header */
+.ws-popular { background: var(--ws-grey); font-size: 16px; }
+.ws-popular .ws-wrap { display: flex; gap: 32px; align-items: center; height: 44px; overflow: hidden; white-space: nowrap; }
+.ws-popular strong { color: #666; font-weight: 700; }
+.ws-popular a { color: #222; text-decoration: none; }
+.ws-usp { background: #fff; border-bottom: 1px solid #eee; }
+.ws-usp .ws-wrap { display: grid; grid-template-columns: repeat(3, 1fr); height: 56px; align-items: center; }
+.ws-usp div { text-align: center; font-size: 16px; color: #444; border-left: 1px solid #ddd; line-height: 1.2; }
+.ws-usp div:first-child { border-left: 0; }
+.ws-usp b { color: #222; }
+.ws-banner { background: var(--ws-green); color: #fff; text-align: center; padding: 14px 24px; font-size: 17px; font-weight: 600; }
+.ws-banner a { color: #fff; text-decoration: underline; }
+.ws-notice { background: var(--ws-grey); text-align: center; padding: 14px 56px; font-size: 16px; color: #444; position: relative; }
+.ws-notice a { color: #222; }
+.ws-notice button { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; color: #222; }
+
+/* Page content */
+.ws-hero { margin: 40px auto 0; max-width: 1040px; height: 330px; border-radius: 4px; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 24% 38%, #cfe8fb 0 14%, transparent 15%), radial-gradient(circle at 36% 62%, #a8d3f5 0 10%, transparent 11%), linear-gradient(120deg, #7dc1f0 0%, #4EABE9 55%, #2f8fd6 100%); }
+.ws-hero span { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(255,255,255,.9); padding: 4px 12px; border-radius: 6px; font-size: 14px; border: 1px solid #ccd; color: #333; }
+.ws-hero h2 { position: absolute; right: 48px; top: 60px; margin: 0; max-width: 300px; font-size: 30px; line-height: 1.15; color: #fff; text-align: right; }
+.ws-faq { max-width: 1040px; margin: 40px auto 80px; padding: 0 24px; }
+.ws-faq h1 { font-size: 44px; margin: 0 0 24px; color: #333; }
+.ws-faq details { border-bottom: 1px solid #e3e3e3; padding: 16px 0; }
+.ws-faq summary { cursor: pointer; font-size: 19px; font-weight: 700; color: #333; }
+.ws-faq details p { margin: 12px 0 0; color: #555; line-height: 1.55; }
+.ws-test-chip { max-width: 1040px; margin: 0 auto 90px; padding: 10px 14px; border-left: 4px solid var(--ws-blue); background: #f2f8fd; border-radius: 6px; font-size: 13px; color: #355; }
+.ws-test-chip b { color: var(--ws-blue); }
+
+@media (max-width: 1100px) {
+    .ws-nav, .ws-icon span.lbl { display: none; }
+    .ws-icons { gap: 16px; }
+    .ws-icon .lbl { display: none; }
+}
+@media (max-width: 760px) {
+    .ws-header .ws-wrap { height: 72px; gap: 12px; padding: 0 14px; }
+    .ws-logo-word { display: none; }
+    .ws-icons .ws-icon:not(.cart) { display: none; }
+    .ws-popular .ws-wrap { gap: 20px; padding: 0 14px; }
+    .ws-usp .ws-wrap { grid-template-columns: 1fr; height: auto; padding: 8px 14px; }
+    .ws-usp div { border: 0; padding: 4px 0; }
+    .ws-banner, .ws-notice { padding-left: 16px; padding-right: 40px; font-size: 15px; }
+    .ws-hero { margin: 24px 14px 0; height: 220px; }
+    .ws-hero h2 { font-size: 22px; right: 20px; top: 30px; max-width: 200px; }
+    .ws-faq h1 { font-size: 32px; }
+}
+
+/* ========================================
+RESPONSE TIMER STYLES
+   ======================================== */
+
+#response-timer {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    z-index: 10000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Push the timer card below the educational banner on SDK pages, so the two
+   don't overlap. Banner is sticky at top:64 with ~50px height. */
+.dashboard-page #response-timer,
+.conversation-first-page #response-timer {
+    top: 138px;
+}
+
+/* ── Collapsible pill wrapper (#response-timer) ───────────────────────
+   Default: collapsed pill ~38px tall. Click to expand → reveals the full
+   Response Metrics + Conversation ID card. Sized to never overlap the
+   400px right-side chat dock. */
+#response-timer.timer-collapsible {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+.timer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    color: #374151;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+.timer-toggle:hover {
+    border-color: #E20512;
+    color: #E20512;
+    box-shadow: 0 6px 18px rgba(19, 181, 234, 0.18);
+}
+.timer-toggle-icon {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+.timer-toggle-chevron {
+    display: inline-block;
+    font-size: 0.7rem;
+    color: #9ca3af;
+    transition: transform 0.2s ease;
+    line-height: 1;
+}
+#response-timer.timer-collapsible[data-state="expanded"] .timer-toggle-chevron {
+    transform: rotate(90deg);
+    color: #E20512;
+}
+#response-timer.timer-collapsible[data-state="collapsed"] .timer-card {
+    display: none;
+}
+
+.timer-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    min-width: 240px;
+    /* Cap width so the card never extends underneath the 400px chat dock on
+       SDK pages. 460px allowance = 400px dock + 20px gutter + 40px breathing. */
+    max-width: min(280px, calc(100vw - 460px));
+    transition: all 0.3s ease;
+    border: 3px solid #e5e7eb;
+}
+
+.timer-card.timer-green {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+}
+
+.timer-card.timer-yellow {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    animation: pulse-yellow 1s ease-in-out infinite;
+}
+
+.timer-card.timer-red {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    animation: pulse-red 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-yellow {
+    0%, 100% {
+        box-shadow: 0 10px 40px rgba(245, 158, 11, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 40px rgba(245, 158, 11, 0.5);
+    }
+}
+
+@keyframes pulse-red {
+    0%, 100% {
+        box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        box-shadow: 0 10px 40px rgba(239, 68, 68, 0.7);
+    }
+}
+
+.timer-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.timer-icon {
+    font-size: 1.25rem;
+}
+
+.timer-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+}
+
+.timer-display {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.timer-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.metric-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.timer-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #1f2937;
+    font-variant-numeric: tabular-nums;
+    min-width: 60px;
+    text-align: right;
+}
+
+.timer-card.timer-green .timer-value {
+    color: #059669;
+}
+
+.timer-card.timer-yellow .timer-value {
+    color: #d97706;
+}
+
+.timer-card.timer-red .timer-value {
+    color: #dc2626;
+}
+
+.timer-unit {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.timer-status {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 500;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.timer-card.timer-green .timer-status {
+    color: #059669;
+    border-top-color: #10b981;
+}
+
+.timer-card.timer-yellow .timer-status {
+    color: #d97706;
+    border-top-color: #f59e0b;
+}
+
+.timer-card.timer-red .timer-status {
+    color: #dc2626;
+    border-top-color: #ef4444;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #response-timer {
+        top: 120px;
+        left: 10px;
+        right: 10px;
+    }
+
+    .timer-card {
+        padding: 1rem;
+        min-width: auto;
+    }
+
+    .timer-value {
+        font-size: 1.5rem;
+        min-width: 50px;
+    }
+
+    .metric-label {
+        font-size: 0.75rem;
+    }
+}
+
+/* ── Conversation ID row appended to #response-timer card (SDK pages) ── */
+.timer-conversation-id {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.timer-conversation-id .metric-label {
+    font-size: 0.7rem;
+}
+.timer-conversation-id-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+.timer-conversation-id-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.7rem;
+    color: #032D60;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 0.25rem 0.45rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.timer-conversation-id-value.empty {
+    color: #9ca3af;
+    font-style: italic;
+}
+.timer-copy-btn {
+    flex: 0 0 auto;
+}
+@media (max-width: 768px) {
+    .timer-card {
+        max-width: calc(100vw - 40px);
+    }
+    .timer-conversation-id {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+    }
+}
+
+/* The latency badge goes bottom-left so it never covers the header (must stay last) */
+#response-timer { top: auto; bottom: 20px; left: 20px; }
